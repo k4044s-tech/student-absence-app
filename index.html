@@ -538,7 +538,8 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 @media print{html.bw .sheet,html.bw .reg,html.bw .actf,html.bw .refm,html.bw #printArea{filter:grayscale(1)}}
 /* تقرير حصر الغياب والحضور */
 .hsr{--nv:#1f2f55;--gd:#c9a54a;--bg:#f6f1e6;width:794px;max-width:100%;margin:0 auto;background:#fff;color:#1b2333;padding:22px 26px 18px;font-size:12.5px;line-height:1.6;box-shadow:0 1px 6px rgba(0,0,0,.08);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.hsr-hd{display:grid;grid-template-columns:1.2fr auto 1.2fr;gap:10px;align-items:center;border-bottom:3px solid var(--nv);padding-bottom:8px}
+.hsr{position:relative;overflow:hidden}.hsr-cn{position:absolute;top:0;left:0;width:150px;height:46px}.hsr-hd{display:grid;grid-template-columns:1.2fr auto 1.2fr;gap:0;align-items:center;padding-bottom:2px;position:relative}.hsr-r{text-align:center;padding:0 10px}.hsr-c{padding:0 18px;border-inline:1.5px solid #9aa3b5;align-self:stretch;display:flex;align-items:center}.hsr-l{padding-inline-start:14px}
+.hsr-wv{display:block;width:calc(100% + 52px);margin:0 -26px;height:44px}.hsr-title{margin-top:-6px !important}
 .hsr-r{font-size:12px;font-weight:600}.hsr-r b{font-size:12.5px}.hsr-c img{max-height:62px}
 .hsr-l{font-size:11.5px;display:flex;flex-direction:column;gap:3px;text-align:left;direction:rtl}.hsr-l div{text-align:right}
 .hsr-title{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--nv);color:#fff;border-radius:14px;margin:12px 0 0;padding:8px 14px;position:relative}
@@ -560,11 +561,11 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr-pw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:6px 8px 10px}.hsr-pie{display:flex;flex-direction:column;align-items:center;width:84px}.hsr-pie svg{width:74px;height:74px}.hsr-pie b{font-size:11.5px;text-align:center}
 .hsr-ev{display:grid;gap:10px;margin-bottom:10px}.hsr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:10px;overflow:hidden;background:var(--bg)}.hsr-ev img{width:100%;height:150px;object-fit:cover;display:block}
 .hsr-ev figcaption{background:var(--nv);color:#fff;text-align:center;font-weight:700;font-size:12px;padding:3px 6px;min-height:22px}
-.hsr-ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:3px solid var(--nv);padding-top:8px;margin-top:6px;font-size:13px}.hsr-ft>div:last-child{text-align:left}.hsr-orn{color:var(--gd);font-size:26px}
+.hsr-ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:4px 10px 0;margin-top:6px;font-size:13px;font-weight:700}.hsr-ft+.hsr-wv{margin-bottom:-18px}svg.hsr-orn{width:70px;height:40px}.hsr-ft>div:last-child{text-align:left}.hsr-orn{color:var(--gd);font-size:26px}
 .hsr-evbar{flex-wrap:wrap;gap:10px}.hsr-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:2px dashed #d9cba8;border-radius:10px;background:#fffdf7;color:#b49650;font-size:28px;cursor:pointer;font-family:inherit}.hsr-slot small{font-size:12px;font-weight:700}
 .hsr-evi{display:flex;flex-direction:column;gap:6px;width:170px;border:1px solid var(--border);border-radius:10px;padding:6px}.hsr-evi img{width:100%;height:90px;object-fit:cover;border-radius:6px}
 @media screen and (max-width:860px){.hsr-wrap{overflow-x:auto}.hsr{width:794px;max-width:none}}
-.hsr.pm{box-shadow:none;width:718px;max-width:none;padding:0;font-size:10.5px;line-height:1.45}.hsr.pm .hsr-hd{padding-bottom:4px}.hsr.pm .hsr-c img{max-height:50px}.hsr.pm .hsr-title{margin-top:6px;padding:4px 12px}.hsr.pm .hsr-title h1{font-size:19px}.hsr.pm .hsr-ic{width:32px;height:32px;font-size:17px}.hsr.pm .hsr-sub{font-size:13px;margin-bottom:6px}.hsr.pm .hsr-g2,.hsr-col{gap:6px}.hsr.pm .hsr-g2{margin-bottom:6px}.hsr.pm .hsr-bh{font-size:12px;padding:3px 10px}.hsr.pm .hsr-bb{padding:3px 10px 5px}.hsr.pm .hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr.pm .hsr-t{font-size:11px}.hsr.pm .hsr-t th,.hsr-t td{padding:2px 5px}.hsr.pm .hsr-pie svg{width:58px;height:58px}.hsr.pm .hsr-pw{padding:3px 6px 6px}.hsr.pm .hsr-ev{gap:6px;margin-bottom:6px}.hsr.pm .hsr-ev img{height:105px}.hsr.pm .hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr.pm .hsr-orn{font-size:20px}.hsr.pm .hsr-big{font-size:13px}.hsr.pm .hsr-pill{padding:3px 8px}
+.hsr.pm{box-shadow:none;width:718px;max-width:none;padding:0;font-size:10.5px;line-height:1.45}.hsr.pm .hsr-hd{padding-bottom:4px}.hsr.pm .hsr-c img{max-height:50px}.hsr.pm .hsr-title{margin-top:6px;padding:4px 12px}.hsr.pm .hsr-title h1{font-size:19px}.hsr.pm .hsr-ic{width:32px;height:32px;font-size:17px}.hsr.pm .hsr-sub{font-size:13px;margin-bottom:6px}.hsr.pm .hsr-g2,.hsr-col{gap:6px}.hsr.pm .hsr-g2{margin-bottom:6px}.hsr.pm .hsr-bh{font-size:12px;padding:3px 10px}.hsr.pm .hsr-bb{padding:3px 10px 5px}.hsr.pm .hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr.pm .hsr-t{font-size:11px}.hsr.pm .hsr-t th,.hsr-t td{padding:2px 5px}.hsr.pm .hsr-pie svg{width:58px;height:58px}.hsr.pm .hsr-pw{padding:3px 6px 6px}.hsr.pm .hsr-ev{gap:6px;margin-bottom:6px}.hsr.pm .hsr-ev img{height:105px}.hsr.pm .hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr.pm svg.hsr-orn{width:56px;height:32px}.hsr.pm .hsr-wv{width:100%;margin:0;height:26px}.hsr.pm .hsr-cn{width:110px;height:34px}.hsr.pm .hsr-big{font-size:13px}.hsr.pm .hsr-pill{padding:3px 8px}
 @media print{.hsr{box-shadow:none}.hsr-slot{display:none!important}}
 
 /* bulk */
@@ -3852,6 +3853,10 @@ function hsrPie(G0){
     out += `<path d="M${cx},${cy} L${(cx + R * Math.cos(a1)).toFixed(2)},${(cy + R * Math.sin(a1)).toFixed(2)} A${R},${R} 0 ${large} 1 ${(cx + R * Math.cos(a2)).toFixed(2)},${(cy + R * Math.sin(a2)).toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width=".6"/>`; ang += p * 3.6; });
   return `<div class="hsr-pie"><svg viewBox="0 0 100 100">${out}<text x="50" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(hsrP(at))}</text></svg><b>${esc(G0.lbl)}</b></div>`;
 }
+const HSR_WAVE_T = `<svg class="hsr-wv" viewBox="0 0 800 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 L0,26 C170,12 380,34 560,20 C660,12 740,8 800,12 L800,44 Z" fill="#1f2f55"/><path d="M0,22 C170,6 380,30 560,14 C660,6 740,3 800,6" fill="none" stroke="#c9a54a" stroke-width="3"/><path d="M0,16 C200,2 400,22 800,0" fill="none" stroke="#e3cd8a" stroke-width="1.2"/></svg>`;
+const HSR_WAVE_B = `<svg class="hsr-wv" viewBox="0 0 800 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,8 C180,30 420,0 620,18 C710,26 760,22 800,14 L800,46 L0,46 Z" fill="#1f2f55"/><path d="M0,4 C180,26 420,-4 620,14 C710,22 760,18 800,10" fill="none" stroke="#c9a54a" stroke-width="3"/><path d="M0,0 C220,22 430,-6 800,4" fill="none" stroke="#e3cd8a" stroke-width="1.2"/></svg>`;
+const HSR_CORNER = `<svg class="hsr-cn" viewBox="0 0 120 40" aria-hidden="true"><path d="M0,0 L120,0 C70,4 30,16 0,40 Z" fill="#1f2f55"/><path d="M120,2 C70,7 30,20 0,40" fill="none" stroke="#c9a54a" stroke-width="2.5"/></svg>`;
+const HSR_ORN = `<svg class="hsr-orn" viewBox="0 0 80 46" aria-hidden="true">${[-60,-40,-20,0,20,40,60].map(a => `<ellipse cx="40" cy="20" rx="4.2" ry="15" fill="#1f2f55" transform="rotate(${a} 40 38)"/>`).join('')}<path d="M18,40 Q40,32 62,40 Q40,36 18,40Z" fill="#1f2f55"/><circle cx="34" cy="44" r="2" fill="#c8ccd6"/><circle cx="46" cy="44" r="2" fill="#1f2f55"/></svg>`;
 function hsrHTML(pm){
   const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
   const stS = {}; classes().forEach(c => { (stS[c.stage] = stS[c.stage] || []).includes(c.grade) || stS[c.stage].push(c.grade); });
@@ -3875,11 +3880,12 @@ function hsrHTML(pm){
   const cols = R.groups, row = (t, f, cls) => `<tr class="${cls || ''}"><th>${t}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
   const ev = hsrEv();
   return `<article class="hsr${pm ? ' pm' : ''}">
-  <header class="hsr-hd">
+  ${HSR_CORNER}<header class="hsr-hd">
     <div class="hsr-r">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(cfg.edu || '')}<br><b>${esc(cfg.school || '')}</b></div>
     <div class="hsr-c">${logo ? `<img src="${logo}" alt="وزارة التعليم">` : ''}</div>
     <div class="hsr-l"><div>📅 العام الدراسي: <b>${esc(cfg.year || '')}</b></div><div>👥 الفئة المستهدفة: <b>${g.students}</b></div><div>📚 نطاق التقرير: <b>${esc(scope)}</b></div></div>
   </header>
+  ${HSR_WAVE_T}
   <div class="hsr-title"><div class="hsr-ic">📊</div><h1>تقرير حصر الغياب والحضور</h1></div>
   <div class="hsr-sub">${esc(R.per)}</div>
   <div class="hsr-top">
@@ -3913,7 +3919,8 @@ function hsrHTML(pm){
   </div>
   ${ev.length || !pm ? `<div class="hsr-sec ${ev.length ? '' : 'no-print'}"><span>📷</span>الشواهد</div>
   <div class="hsr-ev" style="grid-template-columns:repeat(${Math.max(3, Math.min(ev.length, 4))},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="hsrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div>` : ''}
-  <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div><div class="hsr-orn">❦</div><div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+  <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div>${HSR_ORN}<div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+  ${HSR_WAVE_B}
 </article>`;
 }
 function hsrView(){
