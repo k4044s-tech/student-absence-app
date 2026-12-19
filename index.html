@@ -3907,14 +3907,14 @@ function hsrHTML(pm){
       <div class="hsr-pw">${cols.map(hsrPie).join('')}</div></div>
   </div>
   <div class="hsr-g2">
-    ${box('🔍', 'تحليل نتائج الغياب', `<ul class="ck">${analysis.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
     ${box('📈', 'قياس الأثر', `<ul class="ck">${impact.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+    ${box('🔍', 'تحليل نتائج الغياب', `<ul class="ck">${analysis.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
   </div>
   <div class="hsr-g2">
-    ${box('💡', 'التوصيات', `<ul class="ck">${lines(H.recs).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
     ${box('⚙️', 'الإجراءات المتخذة', `<ul class="ck">${lines(H.acts).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+    ${box('💡', 'التوصيات', `<ul class="ck">${lines(H.recs).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
   </div>
-  ${ev.length || !pm ? `<div class="hsr-sec ${ev.length ? '' : 'hsr-slot'}"><span>📷</span>الشواهد</div>
+  ${ev.length || !pm ? `<div class="hsr-sec ${ev.length ? '' : 'no-print'}"><span>📷</span>الشواهد</div>
   <div class="hsr-ev" style="grid-template-columns:repeat(${Math.max(3, Math.min(ev.length, 4))},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="hsrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div>` : ''}
   <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div><div class="hsr-orn">❦</div><div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
 </article>`;
