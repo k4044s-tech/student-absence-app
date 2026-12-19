@@ -546,7 +546,7 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr-sub{width:max-content;margin:-2px auto 10px;background:linear-gradient(180deg,#e5c977,#c9a54a);color:#1b2333;font-weight:800;font-size:15px;padding:4px 26px;border-radius:0 0 14px 14px}
 .hsr-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.hsr-col{display:flex;flex-direction:column;gap:10px}
 .hsr-box{background:var(--bg);border:1px solid #e6dcc6;border-radius:12px;overflow:hidden;break-inside:avoid}
-.hsr-bh{display:flex;align-items:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:13.5px;padding:5px 12px;width:max-content;border-radius:0 0 0 12px;margin-inline-start:auto}
+.hsr-bh{display:flex;align-items:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:13.5px;padding:5px 12px;width:max-content;border-radius:0 0 0 12px;margin-inline-end:auto}
 .hsr-bh span{font-size:14px}.hsr-bb{padding:6px 12px 9px}.hsr-bb p{margin:0}.hsr-bb ul{margin:0;padding-inline-start:16px}.hsr-bb li{margin:2px 0}
 .hsr-bb ul.ck{list-style:none;padding:0}.hsr-bb ul.ck li{position:relative;padding-inline-start:18px}.hsr-bb ul.ck li::before{content:'✓';position:absolute;inset-inline-start:0;color:var(--nv);font-weight:800}
 .hsr-pill{background:linear-gradient(180deg,#ecd58f,#d3b25c);border-radius:999px;text-align:center;font-weight:800;padding:5px 10px;margin:4px 6px}
@@ -560,9 +560,11 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr-ev{display:grid;gap:10px;margin-bottom:10px}.hsr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:10px;overflow:hidden;background:var(--bg)}.hsr-ev img{width:100%;height:150px;object-fit:cover;display:block}
 .hsr-ev figcaption{background:var(--nv);color:#fff;text-align:center;font-weight:700;font-size:12px;padding:3px 6px;min-height:22px}
 .hsr-ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:3px solid var(--nv);padding-top:8px;margin-top:6px;font-size:13px}.hsr-ft>div:last-child{text-align:left}.hsr-orn{color:var(--gd);font-size:26px}
-.hsr-evbar{flex-wrap:wrap;gap:10px}.hsr-evi{display:flex;flex-direction:column;gap:6px;width:170px;border:1px solid var(--border);border-radius:10px;padding:6px}.hsr-evi img{width:100%;height:90px;object-fit:cover;border-radius:6px}
+.hsr-evbar{flex-wrap:wrap;gap:10px}.hsr-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:2px dashed #d9cba8;border-radius:10px;background:#fffdf7;color:#b49650;font-size:28px;cursor:pointer;font-family:inherit}.hsr-slot small{font-size:12px;font-weight:700}
+.hsr-evi{display:flex;flex-direction:column;gap:6px;width:170px;border:1px solid var(--border);border-radius:10px;padding:6px}.hsr-evi img{width:100%;height:90px;object-fit:cover;border-radius:6px}
 @media screen and (max-width:860px){.hsr-wrap{overflow-x:auto}.hsr{width:794px;max-width:none}}
-@media print{.hsr{box-shadow:none;width:100%;padding:0;font-size:10.5px;line-height:1.45}.hsr-hd{padding-bottom:4px}.hsr-c img{max-height:50px}.hsr-title{margin-top:6px;padding:4px 12px}.hsr-title h1{font-size:19px}.hsr-ic{width:32px;height:32px;font-size:17px}.hsr-sub{font-size:13px;margin-bottom:6px}.hsr-g2,.hsr-col{gap:6px}.hsr-g2{margin-bottom:6px}.hsr-bh{font-size:12px;padding:3px 10px}.hsr-bb{padding:3px 10px 5px}.hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr-t{font-size:11px}.hsr-t th,.hsr-t td{padding:2px 5px}.hsr-pie svg{width:58px;height:58px}.hsr-pw{padding:3px 6px 6px}.hsr-ev{gap:6px;margin-bottom:6px}.hsr-ev img{height:105px}.hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr-orn{font-size:20px}.hsr-big{font-size:13px}.hsr-pill{padding:3px 8px}}
+.hsr.pm{box-shadow:none;width:718px;max-width:none;padding:0;font-size:10.5px;line-height:1.45}.hsr.pm .hsr-hd{padding-bottom:4px}.hsr.pm .hsr-c img{max-height:50px}.hsr.pm .hsr-title{margin-top:6px;padding:4px 12px}.hsr.pm .hsr-title h1{font-size:19px}.hsr.pm .hsr-ic{width:32px;height:32px;font-size:17px}.hsr.pm .hsr-sub{font-size:13px;margin-bottom:6px}.hsr.pm .hsr-g2,.hsr-col{gap:6px}.hsr.pm .hsr-g2{margin-bottom:6px}.hsr.pm .hsr-bh{font-size:12px;padding:3px 10px}.hsr.pm .hsr-bb{padding:3px 10px 5px}.hsr.pm .hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr.pm .hsr-t{font-size:11px}.hsr.pm .hsr-t th,.hsr-t td{padding:2px 5px}.hsr.pm .hsr-pie svg{width:58px;height:58px}.hsr.pm .hsr-pw{padding:3px 6px 6px}.hsr.pm .hsr-ev{gap:6px;margin-bottom:6px}.hsr.pm .hsr-ev img{height:105px}.hsr.pm .hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr.pm .hsr-orn{font-size:20px}.hsr.pm .hsr-big{font-size:13px}.hsr.pm .hsr-pill{padding:3px 8px}
+@media print{.hsr{box-shadow:none}.hsr-slot{display:none!important}}
 
 /* bulk */
 .bk-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0 8px;font-size:13px;color:var(--muted)}.bk-sum b{color:var(--ink)}.bk-sum .bad b{color:#dc2626}.bk-sum .ok b{color:#16a34a}
@@ -3849,7 +3851,7 @@ function hsrPie(G0){
     out += `<path d="M${cx},${cy} L${(cx + R * Math.cos(a1)).toFixed(2)},${(cy + R * Math.sin(a1)).toFixed(2)} A${R},${R} 0 ${large} 1 ${(cx + R * Math.cos(a2)).toFixed(2)},${(cy + R * Math.sin(a2)).toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width=".6"/>`; ang += p * 3.6; });
   return `<div class="hsr-pie"><svg viewBox="0 0 100 100">${out}<text x="50" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(hsrP(at))}</text></svg><b>${esc(G0.lbl)}</b></div>`;
 }
-function hsrHTML(){
+function hsrHTML(pm){
   const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
   const stS = {}; classes().forEach(c => { (stS[c.stage] = stS[c.stage] || []).includes(c.grade) || stS[c.stage].push(c.grade); });
   const scope = Object.entries(stS).map(([st, gs]) => (st === 'متوسط' ? 'المتوسط' : 'الابتدائي') + ': ' + (gs.length > 2 ? gs[0] + ' – ' + gs[gs.length - 1] : gs.join(' و'))).join(' · ');
@@ -3871,7 +3873,7 @@ function hsrHTML(){
   const ul = L => `<ul>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const cols = R.groups, row = (t, f, cls) => `<tr class="${cls || ''}"><th>${t}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
   const ev = hsrEv();
-  return `<article class="hsr">
+  return `<article class="hsr${pm ? ' pm' : ''}">
   <header class="hsr-hd">
     <div class="hsr-r">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(cfg.edu || '')}<br><b>${esc(cfg.school || '')}</b></div>
     <div class="hsr-c">${logo ? `<img src="${logo}" alt="وزارة التعليم">` : ''}</div>
@@ -3912,8 +3914,8 @@ function hsrHTML(){
     ${box('💡', 'التوصيات', `<ul class="ck">${lines(H.recs).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
     ${box('⚙️', 'الإجراءات المتخذة', `<ul class="ck">${lines(H.acts).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
   </div>
-  ${ev.length ? `<div class="hsr-sec"><span>📷</span>الشواهد</div>
-  <div class="hsr-ev" style="grid-template-columns:repeat(${Math.min(ev.length, 4)},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}</div>` : ''}
+  ${ev.length || !pm ? `<div class="hsr-sec ${ev.length ? '' : 'hsr-slot'}"><span>📷</span>الشواهد</div>
+  <div class="hsr-ev" style="grid-template-columns:repeat(${Math.max(3, Math.min(ev.length, 4))},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="hsrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div>` : ''}
   <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div><div class="hsr-orn">❦</div><div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
 </article>`;
 }
@@ -3941,7 +3943,12 @@ async function hsrAct(t){
   const a = t.dataset.act;
   if(a === 'hsrEdit'){ hsrEditDlg(); return true; }
   if(a === 'hsrAdd'){ $('#hsrFile').click(); return true; }
-  if(a === 'hsrPrint'){ printHTML(hsrHTML()); return true; }
+  if(a === 'hsrPrint'){
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0;width:718px'; box.innerHTML = hsrHTML(true); document.body.appendChild(box);
+    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    const h = box.firstElementChild.scrollHeight; box.remove();
+    const z = Math.min(1, 1040 / h);
+    printHTML(hsrHTML(true).replace('<article class="hsr pm"', `<article class="hsr pm" style="zoom:${z.toFixed(3)};margin:0 auto"`)); return true; }
   if(a === 'hsrSaveT'){ if(await hsrSave({intro: $('#hsI').value, goals: $('#hsG').value, acts: $('#hsA').value, recs: $('#hsR').value})){ closeDlg(); toast('تم الحفظ'); render(); } return true; }
   if(a === 'hsrReset'){ const d = HSR_DEF(); $('#hsI').value = d.intro; $('#hsG').value = d.goals; $('#hsA').value = d.acts; $('#hsR').value = d.recs; return true; }
   if(a === 'hsrDel'){ if(!t.classList.contains('armed')){ t.classList.add('armed'); t.textContent = 'تأكيد'; return true; } const id = t.dataset.id; await saveFile('hsr|' + id, null); await hsrSave({ev: ((state.cfg.hsr || {}).ev || []).filter(e => e.id !== id)}); render(); return true; }
