@@ -544,6 +544,7 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr-title{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--nv);color:#fff;border-radius:14px;margin:12px 0 0;padding:8px 14px;position:relative}
 .hsr-title h1{margin:0;font-size:24px;font-weight:800}.hsr-ic{position:absolute;right:14px;width:42px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:22px}
 .hsr-sub{width:max-content;margin:-2px auto 10px;background:linear-gradient(180deg,#e5c977,#c9a54a);color:#1b2333;font-weight:800;font-size:15px;padding:4px 26px;border-radius:0 0 14px 14px}
+.hsr-top{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;margin-bottom:8px}.hsr-top .hsr-box{display:flex;flex-direction:column}.hsr-top .hsr-bb{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:11.5px;line-height:1.55;padding:4px 12px 6px}.hsr-top .hsr-big{font-size:13px}.hsr-top .hsr-pill{margin:2px 6px}
 .hsr-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.hsr-col{display:flex;flex-direction:column;gap:10px}
 .hsr-box{background:var(--bg);border:1px solid #e6dcc6;border-radius:12px;overflow:hidden;break-inside:avoid}
 .hsr-bh{display:flex;align-items:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:13.5px;padding:5px 12px;width:max-content;border-radius:0 0 0 12px;margin-inline-end:auto}
@@ -3855,7 +3856,7 @@ function hsrHTML(pm){
   const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
   const stS = {}; classes().forEach(c => { (stS[c.stage] = stS[c.stage] || []).includes(c.grade) || stS[c.stage].push(c.grade); });
   const scope = Object.entries(stS).map(([st, gs]) => (st === 'متوسط' ? 'المتوسط' : 'الابتدائي') + ': ' + (gs.length > 2 ? gs[0] + ' – ' + gs[gs.length - 1] : gs.join(' و'))).join(' · ');
-  const scopeT = Object.keys(stS).map(st => st === 'متوسط' ? 'المرحلة المتوسطة' : 'المرحلة الابتدائية').join(' و'), wide = R.groups.length > 4;
+  const scopeT = Object.keys(stS).map(st => st === 'متوسط' ? 'المرحلة المتوسطة' : 'المرحلة الابتدائية').join(' و'), wide = true;
   R.groups.forEach(x => { const den = x.s * Math.max(1, R.D); x.exP = den ? x.ex / den * 100 : 0; x.unP = den ? x.un / den * 100 : 0; });
   const fill = s => s.replace(/\{النطاق\}/g, stgLabel() || 'المدرسة').replace(/\{الفترة\}/g, R.per);
   const best = R.groups.slice().sort((p, q) => p.rate - q.rate)[0], worst = R.groups.slice().sort((p, q) => q.rate - p.rate)[0];
@@ -3881,15 +3882,11 @@ function hsrHTML(pm){
   </header>
   <div class="hsr-title"><div class="hsr-ic">📊</div><h1>تقرير حصر الغياب والحضور</h1></div>
   <div class="hsr-sub">${esc(R.per)}</div>
-  <div class="hsr-g2">
-    <div class="hsr-col">
+  <div class="hsr-top">
       ${box('📖', 'مقدمة التقرير', `<p>${esc(fill(H.intro))}</p>`)}
-      ${box('🎯', 'أهداف التقرير', ul(lines(H.goals)))}
-    </div>
-    <div class="hsr-col">
       ${box('🗓️', 'التقرير ' + R.kind, `<div class="hsr-pill">(${esc(R.perShort)})</div>`)}
+      ${box('🎯', 'أهداف التقرير', ul(lines(H.goals)))}
       ${box('👥', 'الفئة المستهدفة', `<div class="hsr-big">${g.students}<br>${esc(scopeT)}</div>`)}
-    </div>
   </div>
   <div class="hsr-sec"><span>📊</span>حصر نتائج الغياب والحضور</div>
   <div class="hsr-g2 hsr-res ${wide ? 'wide' : ''}">
