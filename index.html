@@ -536,6 +536,34 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .rc-i{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--border)}.rc-i span:first-child{display:flex;flex-direction:column}.rc-i small{color:var(--muted);font-size:12px}
 .rc-g{border:1px dashed var(--border);border-radius:8px;padding:0 8px;margin:6px 0}
 @media print{html.bw .sheet,html.bw .reg,html.bw .actf,html.bw .refm,html.bw #printArea{filter:grayscale(1)}}
+/* تقرير حصر الغياب والحضور */
+.hsr{--nv:#1f2f55;--gd:#c9a54a;--bg:#f6f1e6;width:794px;max-width:100%;margin:0 auto;background:#fff;color:#1b2333;padding:22px 26px 18px;font-size:12.5px;line-height:1.6;box-shadow:0 1px 6px rgba(0,0,0,.08);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hsr-hd{display:grid;grid-template-columns:1.2fr auto 1.2fr;gap:10px;align-items:center;border-bottom:3px solid var(--nv);padding-bottom:8px}
+.hsr-r{font-size:12px;font-weight:600}.hsr-r b{font-size:12.5px}.hsr-c img{max-height:62px}
+.hsr-l{font-size:11.5px;display:flex;flex-direction:column;gap:3px;text-align:left;direction:rtl}.hsr-l div{text-align:right}
+.hsr-title{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--nv);color:#fff;border-radius:14px;margin:12px 0 0;padding:8px 14px;position:relative}
+.hsr-title h1{margin:0;font-size:24px;font-weight:800}.hsr-ic{position:absolute;right:14px;width:42px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:22px}
+.hsr-sub{width:max-content;margin:-2px auto 10px;background:linear-gradient(180deg,#e5c977,#c9a54a);color:#1b2333;font-weight:800;font-size:15px;padding:4px 26px;border-radius:0 0 14px 14px}
+.hsr-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.hsr-col{display:flex;flex-direction:column;gap:10px}
+.hsr-box{background:var(--bg);border:1px solid #e6dcc6;border-radius:12px;overflow:hidden;break-inside:avoid}
+.hsr-bh{display:flex;align-items:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:13.5px;padding:5px 12px;width:max-content;border-radius:0 0 0 12px;margin-inline-start:auto}
+.hsr-bh span{font-size:14px}.hsr-bb{padding:6px 12px 9px}.hsr-bb p{margin:0}.hsr-bb ul{margin:0;padding-inline-start:16px}.hsr-bb li{margin:2px 0}
+.hsr-bb ul.ck{list-style:none;padding:0}.hsr-bb ul.ck li{position:relative;padding-inline-start:18px}.hsr-bb ul.ck li::before{content:'✓';position:absolute;inset-inline-start:0;color:var(--nv);font-weight:800}
+.hsr-pill{background:linear-gradient(180deg,#ecd58f,#d3b25c);border-radius:999px;text-align:center;font-weight:800;padding:5px 10px;margin:4px 6px}
+.hsr-big{text-align:center;font-weight:800;font-size:15px;color:var(--nv);line-height:1.5}
+.hsr-sec{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:16px;border-radius:999px;width:max-content;margin:2px auto 8px;padding:4px 22px}
+.hsr-res{grid-template-columns:1.45fr 1fr;align-items:start}
+.hsr-t{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}.hsr-t th,.hsr-t td{border:1px solid #d9d2c1;padding:4px 6px}
+.hsr-t thead th{background:var(--nv);color:#fff}.hsr-t tbody th{background:#eef1f6;text-align:right;font-weight:700}.hsr-t td{font-weight:700}.hsr-t tr.hsr-k td{background:#fbf6e7;color:var(--nv)}
+.hsr-leg{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:11px;padding:6px 8px 0}.hsr-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-start:6px}
+.hsr-pw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:6px 8px 10px}.hsr-pie{display:flex;flex-direction:column;align-items:center;width:84px}.hsr-pie svg{width:74px;height:74px}.hsr-pie b{font-size:11.5px;text-align:center}
+.hsr-ev{display:grid;gap:10px;margin-bottom:10px}.hsr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:10px;overflow:hidden;background:var(--bg)}.hsr-ev img{width:100%;height:150px;object-fit:cover;display:block}
+.hsr-ev figcaption{background:var(--nv);color:#fff;text-align:center;font-weight:700;font-size:12px;padding:3px 6px;min-height:22px}
+.hsr-ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:3px solid var(--nv);padding-top:8px;margin-top:6px;font-size:13px}.hsr-ft>div:last-child{text-align:left}.hsr-orn{color:var(--gd);font-size:26px}
+.hsr-evbar{flex-wrap:wrap;gap:10px}.hsr-evi{display:flex;flex-direction:column;gap:6px;width:170px;border:1px solid var(--border);border-radius:10px;padding:6px}.hsr-evi img{width:100%;height:90px;object-fit:cover;border-radius:6px}
+@media screen and (max-width:860px){.hsr-wrap{overflow-x:auto}.hsr{width:794px;max-width:none}}
+@media print{.hsr{box-shadow:none;width:100%;padding:0;font-size:10.5px;line-height:1.45}.hsr-hd{padding-bottom:4px}.hsr-c img{max-height:50px}.hsr-title{margin-top:6px;padding:4px 12px}.hsr-title h1{font-size:19px}.hsr-ic{width:32px;height:32px;font-size:17px}.hsr-sub{font-size:13px;margin-bottom:6px}.hsr-g2,.hsr-col{gap:6px}.hsr-g2{margin-bottom:6px}.hsr-bh{font-size:12px;padding:3px 10px}.hsr-bb{padding:3px 10px 5px}.hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr-t{font-size:11px}.hsr-t th,.hsr-t td{padding:2px 5px}.hsr-pie svg{width:58px;height:58px}.hsr-pw{padding:3px 6px 6px}.hsr-ev{gap:6px;margin-bottom:6px}.hsr-ev img{height:105px}.hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr-orn{font-size:20px}.hsr-big{font-size:13px}.hsr-pill{padding:3px 8px}}
+
 /* bulk */
 .bk-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0 8px;font-size:13px;color:var(--muted)}.bk-sum b{color:var(--ink)}.bk-sum .bad b{color:#dc2626}.bk-sum .ok b{color:#16a34a}
 .bk-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
@@ -3785,10 +3813,149 @@ async function nmImport(list){
   if(bad.length && !ok) toast('لم أتعرّف على الملف. استخدم «تقرير الغياب على مستوى أيام الشهر» من نور.','err');
   render();
 }
+
+/* ---------- تقرير حصر الغياب والحضور (نموذج إنفوجرافيك) ---------- */
+const HSR_DEF = () => { const g = G(); return {
+  intro: `يهدف هذا التقرير إلى حصر وتحليل بيانات الغياب والحضور ل${g.students} ${'{النطاق}'} خلال {الفترة}، ومتابعة نسب الغياب لضمان الانضباط المدرسي.`.replace('ل' + g.students, 'لل' + g.students.replace(/^ال/, '')),
+  goals: [`حصر بيانات الغياب والحضور لل${g.students.replace(/^ال/, '')} المستهدفين.`, 'تحديد نسب الغياب اليومية والشهرية.', 'متابعة أثر الإجراءات المتخذة للحد من الغياب.'].join('\n'),
+  acts: ['رصد الغياب يوميًا عبر نظام نور.', 'التواصل السريع مع أولياء الأمور عند الغياب.', `تذكير ${g.students} بأهمية الانضباط.`, 'تقديم الدعم والمساندة التربوية.'].join('\n'),
+  recs: ['الاستمرار في المتابعة اليومية الدقيقة للغياب.', 'تعزيز التواصل الإيجابي مع أولياء الأمور.', 'تفعيل برامج تعزيز الحضور (كبطاقات الانضباط).', 'مواصلة تحليل البيانات شهريًا.'].join('\n')
+}; };
+const hsrCfg = () => Object.assign(HSR_DEF(), (state.cfg && state.cfg.hsr) || {});
+const hsrEv = () => ((state.cfg && state.cfg.hsr && state.cfg.hsr.ev) || []).filter(e => fileOf('hsr|' + e.id));
+function hsrHijriMonth(iso){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {month:'long'}).format(parse(iso)); }catch(e){ return ''; } }
+function hsrHijriY(iso){ const m = hijriNum(iso).match(/(\S+)\s*هـ/); return m ? m[1].split('/').pop() : ''; }
+function hsrData(){
+  const [a, b] = flRange(), keys = Object.keys(state.days).filter(k => k >= a && k <= b).sort(), D = keys.length;
+  const groups = []; classes().forEach(c => { const lbl = c.grade + (multiStg() && stgGet() === 'all' ? ' ' + (c.stage === 'متوسط' ? 'المتوسط' : 'الابتدائي') : ''); let G0 = groups.find(x => x.lbl === lbl); if(!G0){ G0 = {lbl, cls: [], s:0, ex:0, un:0, tot:0}; groups.push(G0); } G0.cls.push(c); G0.s += +c.count || 0; });
+  groups.forEach(G0 => keys.forEach(k => { const day = state.days[k] || {}; G0.cls.forEach(c => { const v = +((day.entries || {})[c.id]) || 0, named = ((day.students || {})[c.id]) || [], tot = Math.max(v, named.length), un = named.filter(r => r.type !== 'بعذر').length; G0.tot += tot; G0.un += un; G0.ex += tot - un; }); }));
+  groups.forEach(G0 => { G0.rate = G0.s && D ? G0.tot / (G0.s * D) * 100 : 0; });
+  const T = groups.reduce((t, x) => ({s: t.s + x.s, ex: t.ex + x.ex, un: t.un + x.un, tot: t.tot + x.tot}), {s:0, ex:0, un:0, tot:0});
+  T.rate = T.s && D ? T.tot / (T.s * D) * 100 : 0;
+  const span = Math.round((parse(b) - parse(a)) / 864e5) + 1;
+  let per, kind;
+  if(a === b){ per = `ليوم ${dayName(parse(a))} ${hijriNum(a)}`; kind = 'اليومي'; }
+  else if(hsrHijriMonth(a) === hsrHijriMonth(b) && span >= 20){ per = `لشهر ${hsrHijriMonth(a)} لعام ${hsrHijriY(a)}هـ`; kind = 'الشهري'; }
+  else { per = `للفترة من ${hijriNum(a)} إلى ${hijriNum(b)}`; kind = span <= 7 ? 'الأسبوعي' : 'الشهري'; }
+  const perShort = kind === 'اليومي' ? dayName(parse(a)) + ' ' + hijriNum(a).replace(' هـ', '') : kind === 'الشهري' && hsrHijriMonth(a) === hsrHijriMonth(b) ? 'شهر ' + hsrHijriMonth(a) : 'من ' + hijriNum(a).replace(' هـ', '') + ' إلى ' + hijriNum(b).replace(' هـ', '');
+  return {a, b, D, groups, T, per, kind, perShort};
+}
+const hsrP = n => (Math.round(n * 100) / 100).toFixed(n >= 10 || n === 0 ? (n === 0 ? 0 : 1) : 2).replace(/\.?0+$/, '') + '%';
+function hsrPie(G0){
+  const ex = G0.exP, un = G0.unP, at = 100 - ex - un, C = [['#1f2f55', at], ['#c9a54a', ex], ['#cfd3da', un]];
+  let ang = -90, out = ''; const R = 42, cx = 50, cy = 50;
+  C.forEach(([col, p]) => { if(p <= 0) return; if(p >= 99.999){ out += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${col}"/>`; ang += 360; return; }
+    const a1 = ang * Math.PI / 180, a2 = (ang + p * 3.6) * Math.PI / 180, large = p > 50 ? 1 : 0;
+    out += `<path d="M${cx},${cy} L${(cx + R * Math.cos(a1)).toFixed(2)},${(cy + R * Math.sin(a1)).toFixed(2)} A${R},${R} 0 ${large} 1 ${(cx + R * Math.cos(a2)).toFixed(2)},${(cy + R * Math.sin(a2)).toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width=".6"/>`; ang += p * 3.6; });
+  return `<div class="hsr-pie"><svg viewBox="0 0 100 100">${out}<text x="50" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(hsrP(at))}</text></svg><b>${esc(G0.lbl)}</b></div>`;
+}
+function hsrHTML(){
+  const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const scope = R.groups.map(x => x.lbl).join(' - ');
+  R.groups.forEach(x => { const den = x.s * Math.max(1, R.D); x.exP = den ? x.ex / den * 100 : 0; x.unP = den ? x.un / den * 100 : 0; });
+  const fill = s => s.replace(/\{النطاق\}/g, stgLabel() || 'المدرسة').replace(/\{الفترة\}/g, R.per);
+  const best = R.groups.slice().sort((p, q) => p.rate - q.rate)[0], worst = R.groups.slice().sort((p, q) => q.rate - p.rate)[0];
+  const impact = [
+    R.T.s && R.D ? `نسبة الحضور العامة ${hsrP(100 - R.T.rate)} مقابل ${hsrP(R.T.rate)} غياب.` : 'لا توجد أيام مرصودة في الفترة.',
+    best && R.D ? `الأعلى حضورًا: ${best.lbl} بنسبة ${hsrP(100 - best.rate)}.` : '',
+    R.T.tot ? `التزام ${g.students} بالدوام وتقديم الأعذار في وقتها (${hsrP(R.T.tot ? R.T.ex / R.T.tot * 100 : 0)} من الغياب بعذر).` : `لا يوجد غياب مسجل خلال ${R.perShort}.`,
+    'تعزيز الانضباط المدرسي والحد من الفاقد التعليمي.'].filter(Boolean);
+  const analysis = [
+    R.T.un ? `${AR(R.T.un)} حالة غياب بدون عذر تمثل ${hsrP(R.T.tot ? R.T.un / R.T.tot * 100 : 0)} من إجمالي الغياب.` : 'انعدام حالات الغياب بدون عذر (نسبة 0%).',
+    R.T.ex ? `جميع حالات الغياب المبررة كانت بعذر وموثقة (${AR(R.T.ex)} حالة).` : '',
+    worst && worst.rate ? `أعلى نسبة غياب في ${worst.lbl} (${hsrP(worst.rate)}).` : '',
+    R.D ? `مستوى الانضباط والحضور العام ${100 - R.T.rate >= 95 ? 'مرتفع' : 100 - R.T.rate >= 90 ? 'جيد' : 'يحتاج متابعة'} (${hsrP(100 - R.T.rate)}).` : ''].filter(Boolean);
+  const box = (ic, t, body, cls) => `<div class="hsr-box ${cls || ''}"><div class="hsr-bh"><span>${ic}</span>${t}</div><div class="hsr-bb">${body}</div></div>`;
+  const ul = L => `<ul>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const cols = R.groups, row = (t, f, cls) => `<tr class="${cls || ''}"><th>${t}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
+  const ev = hsrEv();
+  return `<article class="hsr">
+  <header class="hsr-hd">
+    <div class="hsr-r">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(cfg.edu || '')}<br><b>${esc(cfg.school || '')}</b></div>
+    <div class="hsr-c">${logo ? `<img src="${logo}" alt="وزارة التعليم">` : ''}</div>
+    <div class="hsr-l"><div>📅 العام الدراسي: <b>${esc(cfg.year || '')}</b></div><div>👥 الفئة المستهدفة: <b>${g.students}</b></div><div>📚 نطاق التقرير: <b>${esc(scope ? 'الصفوف (' + scope + ')' : '')}</b></div></div>
+  </header>
+  <div class="hsr-title"><div class="hsr-ic">📊</div><h1>تقرير حصر الغياب والحضور</h1></div>
+  <div class="hsr-sub">${esc(R.per)}</div>
+  <div class="hsr-g2">
+    <div class="hsr-col">
+      ${box('📖', 'مقدمة التقرير', `<p>${esc(fill(H.intro))}</p>`)}
+      ${box('🎯', 'أهداف التقرير', ul(lines(H.goals)))}
+    </div>
+    <div class="hsr-col">
+      ${box('🗓️', 'التقرير ' + R.kind, `<div class="hsr-pill">(${esc(R.perShort)})</div>`)}
+      ${box('👥', 'الفئة المستهدفة', `<div class="hsr-big">${g.students}<br>${esc(stgLabel() || scope)}</div>`)}
+    </div>
+  </div>
+  <div class="hsr-sec"><span>📊</span>حصر نتائج الغياب والحضور</div>
+  <div class="hsr-g2 hsr-res">
+    <table class="hsr-t"><thead><tr><th>البيان</th>${cols.map(x => `<th>${esc(x.lbl)}</th>`).join('')}</tr></thead><tbody>
+      ${row('عدد ' + g.students, x => x.s)}
+      ${row('عدد أيام الدراسة', () => R.D)}
+      ${row('الغياب بعذر', x => x.ex)}
+      ${row('الغياب بدون عذر', x => x.un)}
+      ${row('إجمالي الغياب', x => x.tot)}
+      ${row('نسبة الغياب', x => R.D ? hsrP(x.rate) : '—', 'hsr-k')}
+      ${row('نسبة الحضور', x => R.D ? hsrP(100 - x.rate) : '—', 'hsr-k')}
+    </tbody></table>
+    <div class="hsr-box hsr-pies"><div class="hsr-bh"><span>◔</span>نسب الحضور والغياب</div>
+      <div class="hsr-leg"><i style="background:#1f2f55"></i>الحضور<i style="background:#c9a54a"></i>الغياب بعذر<i style="background:#cfd3da"></i>الغياب بدون عذر</div>
+      <div class="hsr-pw">${cols.map(hsrPie).join('')}</div></div>
+  </div>
+  <div class="hsr-g2">
+    ${box('🔍', 'تحليل نتائج الغياب', `<ul class="ck">${analysis.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+    ${box('📈', 'قياس الأثر', `<ul class="ck">${impact.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+  </div>
+  <div class="hsr-g2">
+    ${box('💡', 'التوصيات', `<ul class="ck">${lines(H.recs).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+    ${box('⚙️', 'الإجراءات المتخذة', `<ul class="ck">${lines(H.acts).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+  </div>
+  ${ev.length ? `<div class="hsr-sec"><span>📷</span>الشواهد</div>
+  <div class="hsr-ev" style="grid-template-columns:repeat(${Math.min(ev.length, 4)},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}</div>` : ''}
+  <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div><div class="hsr-orn">❦</div><div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+</article>`;
+}
+function hsrView(){
+  const ev = ((state.cfg.hsr || {}).ev || []);
+  return `${periodBar(`<button class="btn" data-act="hsrEdit">✏️ تعديل النصوص</button><button class="btn" data-act="hsrAdd">📷 إضافة شاهد</button><input type="file" id="hsrFile" accept="image/*" multiple hidden><button class="btn primary" data-act="hsrPrint">${ICON.print} طباعة</button>`)}
+  ${ev.length ? `<div class="bar hsr-evbar">${ev.map(e => { const f = fileOf('hsr|' + e.id); return f ? `<div class="hsr-evi"><img src="${f.data}" alt=""><input class="input" data-hcap="${esc(e.id)}" value="${esc(e.cap || '')}" placeholder="وصف الشاهد"><button class="btn sm danger" data-act="hsrDel" data-id="${esc(e.id)}">حذف</button></div>` : ''; }).join('')}</div>` : `<p class="hint no-print">أضف الشواهد (صور كشوف الغياب أو غيرها) بزر «📷 إضافة شاهد»، وتظهر أسفل التقرير. يُفضّل 3 أو 4 صور.</p>`}
+  <div class="sheet-wrap hsr-wrap">${hsrHTML()}</div>`;
+}
+async function hsrSave(patch){ state.cfg.hsr = Object.assign({}, state.cfg.hsr || {}, patch); return saveCfg(); }
+function hsrEditDlg(){
+  const H = hsrCfg();
+  openDlg(`<div class="reged-h"><b>✏️ نصوص تقرير حصر الغياب</b><button class="modal-x" data-act="dlgclose" aria-label="إغلاق">×</button></div>
+    <div class="dlg-b"><p class="hint">كل سطر يظهر نقطة مستقلة. في المقدمة يمكنك كتابة {الفترة} و{النطاق} لتُستبدل تلقائيًا. نتائج الجدول والتحليل وقياس الأثر تُحسب تلقائيًا.</p>
+      <div class="fields">
+        <label class="f" style="grid-column:1/-1">مقدمة التقرير<textarea class="input" id="hsI" rows="3">${esc(H.intro)}</textarea></label>
+        <label class="f" style="grid-column:1/-1">أهداف التقرير<textarea class="input" id="hsG" rows="3">${esc(H.goals)}</textarea></label>
+        <label class="f" style="grid-column:1/-1">الإجراءات المتخذة<textarea class="input" id="hsA" rows="4">${esc(H.acts)}</textarea></label>
+        <label class="f" style="grid-column:1/-1">التوصيات<textarea class="input" id="hsR" rows="4">${esc(H.recs)}</textarea></label>
+      </div></div>
+    <div class="reged-f"><button class="btn" data-act="hsrReset">استعادة النصوص الافتراضية</button><span class="grow"></span><button class="btn" data-act="dlgclose">إلغاء</button><button class="btn primary" data-act="hsrSaveT">حفظ</button></div>`);
+  const m = $('#dlgBg .modal'); if(m) m.classList.add('dlg-wide');
+}
+async function hsrAct(t){
+  const a = t.dataset.act;
+  if(a === 'hsrEdit'){ hsrEditDlg(); return true; }
+  if(a === 'hsrAdd'){ $('#hsrFile').click(); return true; }
+  if(a === 'hsrPrint'){ printHTML(hsrHTML()); return true; }
+  if(a === 'hsrSaveT'){ if(await hsrSave({intro: $('#hsI').value, goals: $('#hsG').value, acts: $('#hsA').value, recs: $('#hsR').value})){ closeDlg(); toast('تم الحفظ'); render(); } return true; }
+  if(a === 'hsrReset'){ const d = HSR_DEF(); $('#hsI').value = d.intro; $('#hsG').value = d.goals; $('#hsA').value = d.acts; $('#hsR').value = d.recs; return true; }
+  if(a === 'hsrDel'){ if(!t.classList.contains('armed')){ t.classList.add('armed'); t.textContent = 'تأكيد'; return true; } const id = t.dataset.id; await saveFile('hsr|' + id, null); await hsrSave({ev: ((state.cfg.hsr || {}).ev || []).filter(e => e.id !== id)}); render(); return true; }
+  return false;
+}
+async function hsrAddFiles(files){
+  const ev = ((state.cfg.hsr || {}).ev || []).slice(); let n = 0;
+  for(const f of files){ if(!/^image\//.test(f.type)) continue; try{ const obj = await readFileData(f), id = 'e' + Date.now().toString(36) + n; if(await saveFile('hsr|' + id, obj)){ ev.push({id, cap: ''}); n++; } }catch(e){} }
+  if(n){ await hsrSave({ev}); toast(`أُضيف ${n} شاهد`); render(); } else toast('اختر صورًا', 'err');
+}
+
 const RCARDS = () => { const g = G(); return [
   ['كشوف الفترة', 'للجميع أو لفصل محدد', [
     ['stats', '', '📊', '#eef2ff', 'غياب ' + g.students, 'تقرير يومي وأسبوعي وشهري بأعداد الغياب ونسبه لكل فصل'],
     ['register', '', '📄', '#ecfdf5', 'سجل الغياب اليومي', 'السجل الرسمي لكل يوم، وطباعة سجلات الفترة كل يوم في صفحة'],
+    ['hsr', '', '🧾', '#fdf6e3', 'تقرير حصر الغياب والحضور', 'تقرير إنفوجرافيك لليوم أو الأسبوع أو الشهر مع الشواهد'],
     ['cmp', '', '🏫', '#fff7ed', 'غياب الفصول', 'مقارنة الفصول بعدد أيام الغياب ونسبته'],
     ['noor', '', '🗂️', '#f0f9ff', 'تقرير نور الشهري', 'استيراد تقرير نور الشهري ومقارنته بالرصد']]],
   ['كشوف الغياب والإجراءات', 'بترويسة وزارة التعليم وجاهزة للطباعة', [
@@ -3809,6 +3976,7 @@ function reportsView(){
   const cur = RCARDS().flatMap(x => x[2]).find(c => c[0] === tab && (tab !== 'lists' || c[1] === state.lst.kind));
   const tabs = `<div class="rback"><button class="btn" data-rgo="home">→ كل التقارير</button><b>${cur ? cur[2] + ' ' + cur[4] : ''}</b><span class="grow"></span><label class="chk"><input type="checkbox" id="bwT" ${bwOn() ? 'checked' : ''}> طباعة أبيض وأسود</label>${state.downloads ? `<button class="btn" data-act="xlsT">⬇ Excel</button>` : ''}</div>`;
   if(tab === 'lists') return `<div class="no-print">${tabs}</div>` + listsView();
+  if(tab === 'hsr') return `<div class="no-print">${tabs}</div>` + hsrView();
   if(tab === 'noor') return `<div class="no-print">${tabs}</div>` + noorView();
   if(tab === 'cmp') return `<div class="no-print">${tabs}</div>` + appCmpView();
   if(tab === 'register'){
@@ -4689,6 +4857,7 @@ document.addEventListener('click', async e => {
     if(await saveRoster()){ toast(act === 'rosAdd' ? 'تمت الإضافة' : act === 'rosDel' ? 'تم الحذف' : 'تم الحفظ'); render(); }
     return;
   }
+  if(t.dataset.act && /^hsr/.test(t.dataset.act) && await hsrAct(t)) return;
   if(t.dataset.lkind){ state.lst.kind = t.dataset.lkind; render(); return; }
   if(t.dataset.rtab){ state.rpt.tab = t.dataset.rtab; if(t.dataset.rtab === 'register') state.rpt.type = 'daily'; render(); return; }
   const act = t.dataset.act;
@@ -5038,6 +5207,8 @@ document.addEventListener('change', async e => {
   }
   if(el.id === 'lstCls'){ state.lst.cid = el.value; state.lst.stu = ''; render(); return; }
   if(el.id === 'lstStu'){ state.lst.stu = el.value; render(); return; }
+  if(el.id === 'hsrFile'){ const fs = [...(el.files || [])]; el.value = ''; if(fs.length) hsrAddFiles(fs); return; }
+  if(el.dataset && el.dataset.hcap){ const id = el.dataset.hcap; hsrSave({ev: ((state.cfg.hsr || {}).ev || []).map(e => e.id === id ? Object.assign({}, e, {cap: el.value}) : e)}).then(() => render()); return; }
   if(el.id === 'lstCst'){ state.lst.cst = el.value; render(); return; }
   if(el.id === 'lstAct'){ state.lst.act = el.value; render(); return; }
   if(el.id === 'regAll'){ state.regAll = el.checked; return; }
