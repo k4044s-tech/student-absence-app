@@ -552,7 +552,7 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr-pill{background:linear-gradient(180deg,#ecd58f,#d3b25c);border-radius:999px;text-align:center;font-weight:800;padding:5px 10px;margin:4px 6px}
 .hsr-big{text-align:center;font-weight:800;font-size:15px;color:var(--nv);line-height:1.5}
 .hsr-sec{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--nv);color:#fff;font-weight:800;font-size:16px;border-radius:999px;width:max-content;margin:2px auto 8px;padding:4px 22px}
-.hsr-res{grid-template-columns:1.45fr 1fr;align-items:start}
+.hsr-res{grid-template-columns:1.45fr 1fr;align-items:start}.hsr-res.wide{grid-template-columns:1fr}.hsr-res.wide .hsr-t{font-size:11px}.hsr-res.wide .hsr-t th,.hsr-res.wide .hsr-t td{padding:3px 2px}.hsr-res.wide .hsr-t thead th{font-size:10.5px;line-height:1.3}.hsr-t tbody th{white-space:nowrap}.hsr-res.wide .hsr-pw{flex-wrap:nowrap;gap:2px}.hsr-res.wide .hsr-pie{width:auto;flex:1 1 0;min-width:0}.hsr-res.wide .hsr-pie svg{width:60px;height:60px}.hsr-res.wide .hsr-pie b{font-size:10px}
 .hsr-t{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}.hsr-t th,.hsr-t td{border:1px solid #d9d2c1;padding:4px 6px}
 .hsr-t thead th{background:var(--nv);color:#fff}.hsr-t tbody th{background:#eef1f6;text-align:right;font-weight:700}.hsr-t td{font-weight:700}.hsr-t tr.hsr-k td{background:#fbf6e7;color:var(--nv)}
 .hsr-leg{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:11px;padding:6px 8px 0}.hsr-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-start:6px}
@@ -3836,11 +3836,11 @@ function hsrData(){
   let per, kind;
   if(a === b){ per = `ليوم ${dayName(parse(a))} ${hijriNum(a)}`; kind = 'اليومي'; }
   else if(hsrHijriMonth(a) === hsrHijriMonth(b) && span >= 20){ per = `لشهر ${hsrHijriMonth(a)} لعام ${hsrHijriY(a)}هـ`; kind = 'الشهري'; }
-  else { per = `للفترة من ${hijriNum(a)} إلى ${hijriNum(b)}`; kind = span <= 7 ? 'الأسبوعي' : 'الشهري'; }
+  else { per = `للفترة من ${hijriNum(a)} إلى ${hijriNum(b)}`; kind = span <= 7 ? 'الأسبوعي' : span <= 35 ? 'الشهري' : 'الفصلي'; }
   const perShort = kind === 'اليومي' ? dayName(parse(a)) + ' ' + hijriNum(a).replace(' هـ', '') : kind === 'الشهري' && hsrHijriMonth(a) === hsrHijriMonth(b) ? 'شهر ' + hsrHijriMonth(a) : 'من ' + hijriNum(a).replace(' هـ', '') + ' إلى ' + hijriNum(b).replace(' هـ', '');
   return {a, b, D, groups, T, per, kind, perShort};
 }
-const hsrP = n => (Math.round(n * 100) / 100).toFixed(n >= 10 || n === 0 ? (n === 0 ? 0 : 1) : 2).replace(/\.?0+$/, '') + '%';
+const hsrP = n => { const v = Math.round(n * 100) / 100; return (v ? String(+v.toFixed(v >= 10 ? 1 : 2)) : '0') + '%'; };
 function hsrPie(G0){
   const ex = G0.exP, un = G0.unP, at = 100 - ex - un, C = [['#1f2f55', at], ['#c9a54a', ex], ['#cfd3da', un]];
   let ang = -90, out = ''; const R = 42, cx = 50, cy = 50;
@@ -3851,7 +3851,9 @@ function hsrPie(G0){
 }
 function hsrHTML(){
   const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
-  const scope = R.groups.map(x => x.lbl).join(' - ');
+  const stS = {}; classes().forEach(c => { (stS[c.stage] = stS[c.stage] || []).includes(c.grade) || stS[c.stage].push(c.grade); });
+  const scope = Object.entries(stS).map(([st, gs]) => (st === 'متوسط' ? 'المتوسط' : 'الابتدائي') + ': ' + (gs.length > 2 ? gs[0] + ' – ' + gs[gs.length - 1] : gs.join(' و'))).join(' · ');
+  const scopeT = Object.keys(stS).map(st => st === 'متوسط' ? 'المرحلة المتوسطة' : 'المرحلة الابتدائية').join(' و'), wide = R.groups.length > 4;
   R.groups.forEach(x => { const den = x.s * Math.max(1, R.D); x.exP = den ? x.ex / den * 100 : 0; x.unP = den ? x.un / den * 100 : 0; });
   const fill = s => s.replace(/\{النطاق\}/g, stgLabel() || 'المدرسة').replace(/\{الفترة\}/g, R.per);
   const best = R.groups.slice().sort((p, q) => p.rate - q.rate)[0], worst = R.groups.slice().sort((p, q) => q.rate - p.rate)[0];
@@ -3873,7 +3875,7 @@ function hsrHTML(){
   <header class="hsr-hd">
     <div class="hsr-r">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(cfg.edu || '')}<br><b>${esc(cfg.school || '')}</b></div>
     <div class="hsr-c">${logo ? `<img src="${logo}" alt="وزارة التعليم">` : ''}</div>
-    <div class="hsr-l"><div>📅 العام الدراسي: <b>${esc(cfg.year || '')}</b></div><div>👥 الفئة المستهدفة: <b>${g.students}</b></div><div>📚 نطاق التقرير: <b>${esc(scope ? 'الصفوف (' + scope + ')' : '')}</b></div></div>
+    <div class="hsr-l"><div>📅 العام الدراسي: <b>${esc(cfg.year || '')}</b></div><div>👥 الفئة المستهدفة: <b>${g.students}</b></div><div>📚 نطاق التقرير: <b>${esc(scope)}</b></div></div>
   </header>
   <div class="hsr-title"><div class="hsr-ic">📊</div><h1>تقرير حصر الغياب والحضور</h1></div>
   <div class="hsr-sub">${esc(R.per)}</div>
@@ -3884,11 +3886,11 @@ function hsrHTML(){
     </div>
     <div class="hsr-col">
       ${box('🗓️', 'التقرير ' + R.kind, `<div class="hsr-pill">(${esc(R.perShort)})</div>`)}
-      ${box('👥', 'الفئة المستهدفة', `<div class="hsr-big">${g.students}<br>${esc(stgLabel() || scope)}</div>`)}
+      ${box('👥', 'الفئة المستهدفة', `<div class="hsr-big">${g.students}<br>${esc(scopeT)}</div>`)}
     </div>
   </div>
   <div class="hsr-sec"><span>📊</span>حصر نتائج الغياب والحضور</div>
-  <div class="hsr-g2 hsr-res">
+  <div class="hsr-g2 hsr-res ${wide ? 'wide' : ''}">
     <table class="hsr-t"><thead><tr><th>البيان</th>${cols.map(x => `<th>${esc(x.lbl)}</th>`).join('')}</tr></thead><tbody>
       ${row('عدد ' + g.students, x => x.s)}
       ${row('عدد أيام الدراسة', () => R.D)}
