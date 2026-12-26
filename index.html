@@ -578,6 +578,7 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .ctr-t .ctr-txt{font-size:15px;line-height:1.8;padding:14px 12px}
 .ctr-ft{grid-template-columns:1fr 1fr 1fr !important;text-align:center;align-items:end}.ctr-ft>div:last-child{text-align:center !important}.ctr-ft>div{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.7}.ctr-ft svg.hsr-orn{margin-bottom:2px}
 .ctr-fill .ctr-ev img{height:var(--evh) !important;max-height:none !important}
+.ph-t{margin-bottom:12px}.at1.ph-t th.ph-c{background:#1e2a4a !important;color:#fff !important;font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ctr-evr td{background:#fff;padding:12px}
 .ctr-ev{display:grid;gap:10px;align-items:center;min-height:330px}
 .ctr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:8px;overflow:hidden;background:var(--bg)}
@@ -3444,6 +3445,18 @@ function lstHTML(){
     if(!L.stu) return '';
     return stuRepHTML(L.stu).replace('<table class="at1 sr-d"', stuChartsHTML(L.stu) + '<table class="at1 sr-d"');
   }
+  if(L.kind === 'phones'){
+    const cl = classes().filter(c => L.cid === 'all' || c.id === L.cid), pg = L.pg !== false;
+    const hd = moeHead(`كشف أرقام تواصل أولياء أمور ${g.students}`, clsT).replace(/(?: · )?الفترة من [^<]*/, '');
+    const tot = cl.reduce((a, c) => a + rosterOf(c.id).length, 0), withP = cl.reduce((a, c) => a + rosterOf(c.id).filter(r => r.phone).length, 0);
+    if(!tot) return '';
+    const tbl = c => { const R = rosterOf(c.id).slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      return `<table class="at1 ph-t"><tr><th colspan="4" class="ph-c">${esc(clsLabel(c))} — عدد ${g.students}: ${R.length}</th></tr><tr><th style="width:34px">م</th><th>اسم ${g.studentDef}</th><th style="width:150px">جوال ولي الأمر</th><th style="width:150px">ملاحظات</th></tr>
+      ${R.map((r, i) => `<tr><td>${i + 1}</td><td style="text-align:start"><b>${esc(r.name)}</b></td><td dir="ltr" style="font-weight:700;letter-spacing:.5px">${esc(r.phone || '') || '—'}</td><td></td></tr>`).join('')}</table>`; };
+    const parts = cl.filter(c => rosterOf(c.id).length);
+    if(pg && parts.length > 1) return parts.map((c, i) => `<article class="actf" ${i ? 'style="break-before:page;page-break-before:always"' : ''}>${hd}${tbl(c)}${moeSign()}</article>`).join('');
+    return `<article class="actf">${hd}<p style="text-align:center;font-size:12px;margin:0 0 8px">الإجمالي: <b>${tot}</b> ${g.student} · لديهم رقم: <b>${withP}</b> · بلا رقم: <b>${tot - withP}</b></p>${parts.map(tbl).join('')}${moeSign()}</article>`;
+  }
   if(L.kind === 'cont'){
     const ord = classes().map(c => c.id), cst = L.cst || 'all';
     const all = flDailyAll().filter(x => inRange(x.date) && (L.cid === 'all' || x.cid === L.cid)).map(x => { const rid = flRid(x), c = flContactOf(rid); return {x, c, n: flCnt(rid), w: flWarnOf(rid)}; });
@@ -3510,6 +3523,7 @@ function listsView(){
   <div class="bar">
     <label class="f" style="flex-direction:row;align-items:center;gap:8px">الفصل<select class="input" id="lstCls"><option value="all">جميع الفصول</option>${cl.map(c => `<option value="${c.id}" ${L.cid === c.id ? 'selected' : ''}>${esc(clsLabel(c))}</option>`).join('')}</select></label>
     ${L.kind === 'student' ? `<label class="f" style="flex-direction:row;align-items:center;gap:8px">${g.studentDef}<select class="input" id="lstStu" style="min-width:220px">${st.map(s => `<option value="${esc(s.key)}" ${L.stu === s.key ? 'selected' : ''}>${esc(s.name)} — ${s.unexc + s.exc} ${s.cls && L.cid === 'all' ? '· ' + esc(clsLabel(s.cls)) : ''}</option>`).join('') || '<option value="">لا يوجد غياب</option>'}</select></label>` : ''}
+    ${L.kind === 'phones' ? `<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="lstPg" ${state.lst.pg !== false ? 'checked' : ''}> كل فصل في صفحة مستقلة</label>` : ''}
     ${L.kind === 'cont' ? `<label class="f" style="flex-direction:row;align-items:center;gap:8px">الحالة<select class="input" id="lstCst">${[['all','الكل'],['done','تم التواصل'],['none','لم يُتواصل']].map(([v, t]) => `<option value="${v}" ${(L.cst || 'all') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
     ${L.kind === 'acts' ? `<label class="f" style="flex-direction:row;align-items:center;gap:8px">الإجراء<select class="input" id="lstAct"><option value="all">جميع الإجراءات</option>${LST_ACTS().map(a => `<option value="${a.id}" ${L.act === a.id ? 'selected' : ''}>${esc(a.t)}</option>`).join('')}</select></label>` : ''}
   </div>
@@ -4085,6 +4099,7 @@ const RCARDS = () => { const g = G(); return [
     ['lists', 'exc', '📎', '#f8fafc', 'كشف الغياب بعذر', 'أيام الغياب بعذر مع سبب كل عذر'],
     ['lists', 'student', '👤', '#f5f3ff', 'تقرير ' + g.student, `إحصائية ${g.student} محدد مع رسوم بيانية تفصيلية`],
     ['ctr', '', '🗂️', '#eef2ff', 'تقرير تنفيذ: التواصل مع أولياء الأمور', 'نموذج تقرير رسمي بالشواهد، بتصميم تقرير الحصر'],
+    ['lists', 'phones', '📇', '#f0fdf4', 'كشف أرقام أولياء الأمور', 'أرقام جوالات أولياء الأمور لكل فصل — فلتر بالمرحلة والفصل'],
     ['lists', 'cont', '📞', '#ecfeff', 'التواصل مع أولياء الأمور', 'كل غياب مع وسيلة التواصل وعدد مراته ورد ولي الأمر والإجراء'],
     ['lists', 'acts', '⚖️', '#fefce8', 'من بلغوا الإجراءات', 'الإنذارات والتحويل والنسب مع حالة التنفيذ — فلتر لكل إجراء']]]]; };
 function reportsHome(){
@@ -5339,6 +5354,7 @@ document.addEventListener('change', async e => {
   if(el.id === 'hsrFile'){ const fs = [...(el.files || [])]; el.value = ''; if(fs.length) hsrAddFiles(fs); return; }
   if(el.dataset && el.dataset.hcap){ const id = el.dataset.hcap; hsrSave({ev: ((state.cfg.hsr || {}).ev || []).map(e => e.id === id ? Object.assign({}, e, {cap: el.value}) : e)}).then(() => render()); return; }
   if(el.id === 'lstCst'){ state.lst.cst = el.value; render(); return; }
+  if(el.id === 'lstPg'){ state.lst.pg = el.checked; render(); return; }
   if(el.id === 'lstAct'){ state.lst.act = el.value; render(); return; }
   if(el.id === 'regAll'){ state.regAll = el.checked; return; }
   if(el.id === 'rDate' && el.value){ state.rpt.date = el.value; render(); return; }
