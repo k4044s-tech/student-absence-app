@@ -576,6 +576,7 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .ctr-t td{background:#fff;font-weight:700;color:#1b2333}
 .ctr-t .ctr-big{background:var(--bg);font-size:20px;font-weight:800;color:var(--nv);padding:14px 10px}
 .ctr-t .ctr-txt{font-size:15px;line-height:1.8;padding:14px 12px}
+.ctr-ft{grid-template-columns:1fr 1fr 1fr !important;text-align:center;align-items:end}.ctr-ft>div:last-child{text-align:center !important}.ctr-ft>div{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.7}.ctr-ft svg.hsr-orn{margin-bottom:2px}
 .ctr-evr td{background:#fff;padding:12px}
 .ctr-ev{display:grid;gap:10px;align-items:center;min-height:330px}
 .ctr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:8px;overflow:hidden;background:var(--bg)}
@@ -3246,7 +3247,7 @@ function flPrint(all){
 .flp h3{font-size:14px;margin:14px 0 6px;background:#eef2f6;padding:5px 8px;border-right:4px solid #333}.flp table.pt{width:100%;border-collapse:collapse;font-size:11.5px;page-break-inside:auto}.flp .pt th,.flp .pt td{border:1px solid #555;padding:4px 6px;text-align:center}
 .flp .pt th{background:#e5e7eb}.flp .pt td.nm{text-align:right}.flp .sub{font-size:10px;color:#444}.flp .pt tr{page-break-inside:avoid}.flp .sign{display:flex;justify-content:space-between;margin-top:22px;font-size:12px}</style>
 <div class="flp"><div class="meta">${esc(c.edu || '')} — ${esc(c.school || '')}</div><h2>سجل متابعة الغياب</h2><div class="meta">الفترة من ${fd(a)} إلى ${fd(b)}</div>${secs}
-<div class="sign"><span>${esc(G().officer)}: ${esc(c.preparer || '')}</span><span>التوقيع: ..................</span><span>${esc(c.principalTitle || 'المدير')}: ${esc(c.principal || '')}</span></div></div>`);
+<div class="sign"><span>${esc(G().officer)}: ${esc(c.preparer || '')}</span><span>التوقيع: ..................</span><span>${esc(principalT(true))}: ${esc(c.principal || '')}</span></div></div>`);
 }
 function counselView(){
   const all = Object.values(state.refs || {}).filter(r => inStg(r.cid) && (!r.date || inRange(r.date))).sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
@@ -3874,6 +3875,9 @@ const HSR_CLIP = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="7" 
 const HSR_WAVE_B = `<svg class="hsr-wv" viewBox="0 0 800 50" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hsrGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e6ec"/></linearGradient></defs><path d="M0,0 C180,26 380,34 540,30 C660,27 740,16 800,2 L800,50 L0,50 Z" fill="url(#hsrGr)"/><path d="M0,12 C180,36 380,44 540,40 C660,37 740,26 800,12 L800,50 L0,50 Z" fill="#1f2f55"/><path d="M0,8 C180,32 380,40 540,36 C660,33 740,22 800,8" fill="none" stroke="#c9a54a" stroke-width="2.6"/></svg>`;
 const HSR_CORNER = `<svg class="hsr-cn" viewBox="0 0 120 40" aria-hidden="true"><path d="M0,0 L120,0 C70,4 30,16 0,40 Z" fill="#1f2f55"/><path d="M120,2 C70,7 30,20 0,40" fill="none" stroke="#c9a54a" stroke-width="2.5"/></svg>`;
 const HSR_ORN = `<svg class="hsr-orn" viewBox="0 0 80 46" aria-hidden="true">${[-60,-40,-20,0,20,40,60].map(a => `<ellipse cx="40" cy="20" rx="4.2" ry="15" fill="#1f2f55" transform="rotate(${a} 40 38)"/>`).join('')}<path d="M18,40 Q40,32 62,40 Q40,36 18,40Z" fill="#1f2f55"/><circle cx="34" cy="44" r="2" fill="#c8ccd6"/><circle cx="46" cy="44" r="2" fill="#1f2f55"/></svg>`;
+function principalT(short){ const t = ((state.cfg && state.cfg.principalTitle) || '').trim(), f = G().f;
+  if(!t || /^(ال)?مدير(ة)?( المدرسة)?$/.test(t) || /^(ال)?قائد(ة)?( المدرسة)?$/.test(t)){ const base = /قائد/.test(t) ? (f ? 'قائدة' : 'قائد') : (f ? 'مديرة' : 'مدير'); return short ? 'ال' + base : base + ' المدرسة'; }
+  return t; }
 function hsrHTML(pm){
   const cfg = state.cfg, g = G(), H = hsrCfg(), R = hsrData(), logo = formLogo(), lines = t => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
   const stS = {}; classes().forEach(c => { (stS[c.stage] = stS[c.stage] || []).includes(c.grade) || stS[c.stage].push(c.grade); });
@@ -3936,7 +3940,7 @@ function hsrHTML(pm){
   </div>
   ${ev.length || !pm ? `<div class="hsr-sec ${ev.length ? '' : 'no-print'}"><span>📷</span>الشواهد</div>
   <div class="hsr-ev" style="grid-template-columns:repeat(${Math.max(3, Math.min(ev.length, 4))},1fr)">${ev.map(e => `<figure><img src="${fileOf('hsr|' + e.id).data}" alt=""><figcaption>${esc(e.cap || '')}</figcaption></figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="hsrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div>` : ''}
-  <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div>${HSR_ORN}<div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+  <footer class="hsr-ft"><div>إعداد التقرير / <b>${esc(cfg.preparer || g.officer)}</b></div>${HSR_ORN}<div>${esc(principalT())}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
   ${HSR_WAVE_B}
 </article>`;
 }
@@ -4027,7 +4031,7 @@ function ctrHTML(pm){
     <tr>${L('آلية التنفيذ')}<td colspan="4" class="ctr-txt">${esc(V.mech)}</td></tr>
     <tr class="ctr-evr">${L('الشواهد')}<td colspan="4"><div class="ctr-ev" style="grid-template-columns:repeat(${Math.min(4, Math.max(pm ? ev.length : 3, ev.length, 1))},1fr)">${ev.map(e => `<figure><img src="${fileOf('ctr|' + e.id).data}" alt="">${e.cap ? `<figcaption>${esc(e.cap)}</figcaption>` : ''}</figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="ctrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div></td></tr>
   </table>
-  <footer class="hsr-ft"><div>${g.f ? 'معدّة' : 'معدّ'} التقرير / <b>${esc(V.exec || cfg.preparer || g.officer)}</b></div>${HSR_ORN}<div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+  <footer class="hsr-ft ctr-ft"><div>${g.f ? 'معدّة' : 'معدّ'} التقرير<br><b>${esc(V.exec || cfg.preparer || '')}</b></div><div>${HSR_ORN}<span>${esc(g.affairs)}<br><b>${esc(cfg.deputy || '')}</b></span></div><div>${esc(principalT())}<br><b>${esc(cfg.principal || '')}</b></div></footer>
   ${HSR_WAVE_B}
 </article>`;
 }
@@ -5077,6 +5081,8 @@ document.addEventListener('click', async e => {
     state.cfg.gender = g;
     const sw = g === 'بنات' ? ['بنين','بنات'] : ['بنات','بنين'];
     ['schoolShort','school'].forEach(k => { if(state.cfg[k]) state.cfg[k] = state.cfg[k].replace(new RegExp(sw[0] + '$'), sw[1]); });
+    const fm = g === 'بنات', TT = {principalTitle:['المدير','المديرة'], deputyTitle:['الوكيل','الوكيلة'], officerTitle:['مسؤول الغياب','مسؤولة الغياب']};
+    Object.entries(TT).forEach(([k, v]) => { if(!state.cfg[k] || v.includes(state.cfg[k])) state.cfg[k] = v[fm ? 1 : 0]; });
     if(await saveCfg()) toast(g === 'بنات' ? 'تم التحويل إلى صيغة المؤنث' : 'تم التحويل إلى صيغة المذكر'); render(); return;
   }
   if(act === 'pickLogo'){ $('#rLogo').click(); return; }
