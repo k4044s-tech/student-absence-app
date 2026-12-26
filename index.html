@@ -568,6 +568,22 @@ label.chk input{ width:18px; height:18px; accent-color:var(--accent); margin:0; 
 .hsr.pm{box-shadow:none;width:718px;max-width:none;padding:0;font-size:10.5px;line-height:1.45}.hsr.pm .hsr-hd{padding-bottom:4px}.hsr.pm .hsr-c img{max-height:50px}.hsr.pm .hsr-title{margin-top:6px;padding:4px 12px}.hsr.pm .hsr-title h1{font-size:19px}.hsr.pm .hsr-ic{width:32px;height:32px;font-size:17px}.hsr.pm .hsr-sub{font-size:13px;margin-bottom:6px}.hsr.pm .hsr-g2,.hsr-col{gap:6px}.hsr.pm .hsr-g2{margin-bottom:6px}.hsr.pm .hsr-bh{font-size:12px;padding:3px 10px}.hsr.pm .hsr-bb{padding:3px 10px 5px}.hsr.pm .hsr-sec{font-size:13.5px;margin:0 auto 5px;padding:2px 18px}.hsr.pm .hsr-t{font-size:11px}.hsr.pm .hsr-t th,.hsr-t td{padding:2px 5px}.hsr.pm .hsr-pie svg{width:58px;height:58px}.hsr.pm .hsr-pw{padding:3px 6px 6px}.hsr.pm .hsr-ev{gap:6px;margin-bottom:6px}.hsr.pm .hsr-ev img{height:105px}.hsr.pm .hsr-ft{padding-top:5px;margin-top:4px;font-size:11.5px}.hsr.pm svg.hsr-orn{width:56px;height:32px}.hsr.pm .hsr-wv{width:100%;margin:0;height:26px}.hsr.pm .hsr-cn{width:110px;height:34px}.hsr.pm .hsr-big{font-size:13px}.hsr.pm .hsr-pill{padding:3px 8px}
 @media print{.hsr{box-shadow:none}.hsr-slot{display:none!important}}
 
+/* تقرير التواصل مع أولياء الأمور */
+.ctr-t{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:14px;text-align:center;border:2px solid var(--nv)}
+.ctr-t th,.ctr-t td{border:1.5px solid var(--nv);padding:10px 8px;vertical-align:middle}
+.ctr-t .ctr-l{background:var(--nv);color:#fff;font-weight:800;font-size:15px}
+.ctr-t .ctr-s{background:linear-gradient(180deg,#ecd58f,#d3b25c);color:#1b2333;font-weight:800;font-size:15px}
+.ctr-t td{background:#fff;font-weight:700;color:#1b2333}
+.ctr-t .ctr-big{background:var(--bg);font-size:20px;font-weight:800;color:var(--nv);padding:14px 10px}
+.ctr-t .ctr-txt{font-size:15px;line-height:1.8;padding:14px 12px}
+.ctr-evr td{background:#fff;padding:12px}
+.ctr-ev{display:grid;gap:10px;align-items:center;min-height:330px}
+.ctr-ev figure{margin:0;border:1px solid #e6dcc6;border-radius:8px;overflow:hidden;background:var(--bg)}
+.ctr-ev img{width:100%;height:330px;object-fit:contain;display:block;background:#fff}
+.ctr-ev figcaption{background:var(--nv);color:#fff;font-size:12px;font-weight:700;padding:3px 6px}
+.ctr-ev .hsr-slot{min-height:330px}
+.hsr.pm .ctr-t{font-size:12.5px;margin:6px 0}.hsr.pm .ctr-t th,.hsr.pm .ctr-t td{padding:7px 6px}.hsr.pm .ctr-t .ctr-big{font-size:17px}.hsr.pm .ctr-t .ctr-txt{font-size:13px}.hsr.pm .ctr-ev img{height:300px}
+
 /* bulk */
 .bk-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0 8px;font-size:13px;color:var(--muted)}.bk-sum b{color:var(--ink)}.bk-sum .bad b{color:#dc2626}.bk-sum .ok b{color:#16a34a}
 .bk-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
@@ -3965,6 +3981,91 @@ async function hsrAddFiles(files){
   if(n){ await hsrSave({ev}); toast(`أُضيف ${n} شاهد`); render(); } else toast('اختر صورًا', 'err');
 }
 
+
+/* ---------- تقرير تنفيذ: التواصل مع أولياء الأمور (بتصميم تقرير الحصر) ---------- */
+function ctrData(){
+  const [a, b] = flRange(), rows = flDailyAll().filter(x => x.date >= a && x.date <= b);
+  const by = {'اتصال':0, 'واتساب':0, 'خطاب ولي الأمر':0}; let done = 0, times = 0; const fam = new Set();
+  rows.forEach(x => { const rid = flRid(x), c = flContactOf(rid), n = flCnt(rid), w = flWarnOf(rid);
+    if(c || n || w){ done++; fam.add(x.cid + '|' + x.name); times += Math.max(n, c ? 1 : 0); }
+    if(c && by[c.method] !== undefined) by[c.method]++; else if(c && c.method === 'رسالة') by['واتساب']++; else if(!c && w) by['خطاب ولي الأمر']++; });
+  return {a, b, rows: rows.length, done, fam: fam.size, times, by};
+}
+const CTR_DEF = () => { const g = G(), D = ctrData(), stg = stgLabel() || ''; return {
+  title: 'التواصل مع أولياء الأمور',
+  exec: state.cfg.preparer || '', role: g.officer,
+  date: D.a === D.b ? hijriNum(D.a) : `من ${hijriNum(D.a)} إلى ${hijriNum(D.b)}`,
+  cat: `أولياء أمور ${g.students}${stg ? ' — ' + stg : ''}`,
+  num: `${AR(D.fam)} ولي أمر (${AR(D.times || D.done)} تواصل)`,
+  goal: `متابعة غياب ${g.students} والتواصل مع أولياء أمورهم للوقوف على أسباب الغياب، والحد منه، وتعزيز الشراكة بين المدرسة والأسرة.`,
+  mech: `التواصل مع ولي الأمر عند كل غياب عبر: الاتصال الهاتفي (${AR(D.by['اتصال'])}) — رسائل واتساب (${AR(D.by['واتساب'])}) — خطاب ولي الأمر (${AR(D.by['خطاب ولي الأمر'])})، وتوثيق الرد والإجراء في سجل المتابعة.`
+}; };
+const CTR_KEYS = ['title', 'exec', 'role', 'date', 'cat', 'num', 'goal', 'mech'];
+function ctrVals(){ const d = CTR_DEF(), s = (state.cfg && state.cfg.ctr) || {}, o = {}; CTR_KEYS.forEach(k => o[k] = (s[k] != null && String(s[k]).trim() !== '') ? s[k] : d[k]); return o; }
+const ctrEv = () => ((state.cfg && state.cfg.ctr && state.cfg.ctr.ev) || []).filter(e => fileOf('ctr|' + e.id));
+function ctrHTML(pm){
+  const cfg = state.cfg, g = G(), V = ctrVals(), logo = formLogo(), ev = ctrEv();
+  const stS = {}; classes().forEach(c => { stS[c.stage] = 1; });
+  const scope = Object.keys(stS).map(st => st === 'متوسط' ? 'المرحلة المتوسطة' : 'المرحلة الابتدائية').join(' و');
+  const L = t => `<th class="ctr-l">${t}</th>`, S = t => `<th class="ctr-s">${t}</th>`;
+  return `<article class="hsr ctr${pm ? ' pm' : ''}">
+  <header class="hsr-hd">
+    <div class="hsr-r">المملكة العربية السعودية<br>وزارة التعليم<br>${esc(cfg.edu || '')}<br><b>${esc(cfg.school || '')}</b></div>
+    <div class="hsr-c">${logo ? `<img src="${logo}" alt="وزارة التعليم">` : ''}</div>
+    <div class="hsr-l"><div>📅 العام الدراسي: <b>${esc(cfg.year || '')}</b></div><div>👥 الفئة المستهدفة: <b>أولياء الأمور</b></div><div>📚 نطاق التقرير: <b>${esc(scope)}</b></div></div>
+  </header>
+  ${HSR_WAVE_T}
+  <div class="hsr-title"><div class="hsr-ic">${HSR_CLIP}</div><h1>تقرير ${esc(V.title)}</h1></div>
+  <div class="hsr-sub">${esc(V.date)}</div>
+  <table class="ctr-t">
+    <colgroup><col style="width:17%"><col style="width:33%"><col style="width:17%"><col style="width:11%"><col style="width:22%"></colgroup>
+    <tr>${L('اسم التقرير')}<td colspan="4" class="ctr-big">${esc(V.title)}</td></tr>
+    <tr>${L(g.f ? 'اسم المنفذة' : 'اسم المنفذ')}<td>${esc(V.exec)}</td>${S('الصفة')}<td colspan="2">${esc(V.role)}</td></tr>
+    <tr><th class="ctr-l" rowspan="2">تاريخ التنفيذ</th><td rowspan="2">${esc(V.date)}</td><th class="ctr-s" rowspan="2">المستهدفون</th>${S('فئة')}<td>${esc(V.cat)}</td></tr>
+    <tr>${S('عدد')}<td>${esc(V.num)}</td></tr>
+    <tr>${L('الهدف من التقرير')}<td colspan="4" class="ctr-txt">${esc(V.goal)}</td></tr>
+    <tr>${L('آلية التنفيذ')}<td colspan="4" class="ctr-txt">${esc(V.mech)}</td></tr>
+    <tr class="ctr-evr">${L('الشواهد')}<td colspan="4"><div class="ctr-ev" style="grid-template-columns:repeat(${Math.min(4, Math.max(pm ? ev.length : 3, ev.length, 1))},1fr)">${ev.map(e => `<figure><img src="${fileOf('ctr|' + e.id).data}" alt="">${e.cap ? `<figcaption>${esc(e.cap)}</figcaption>` : ''}</figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="ctrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div></td></tr>
+  </table>
+  <footer class="hsr-ft"><div>${g.f ? 'معدّة' : 'معدّ'} التقرير / <b>${esc(V.exec || cfg.preparer || g.officer)}</b></div>${HSR_ORN}<div>${esc(cfg.principalTitle || (g.f ? 'مديرة المدرسة' : 'مدير المدرسة'))}${cfg.principal ? ' / <b>' + esc(cfg.principal) + '</b>' : ''}</div></footer>
+  ${HSR_WAVE_B}
+</article>`;
+}
+function ctrView(){
+  const ev = ((state.cfg.ctr || {}).ev || []);
+  return `${periodBar(`<button class="btn" data-act="ctrEdit">✏️ تعديل البيانات</button><button class="btn" data-act="ctrAdd">📷 إضافة شاهد</button><input type="file" id="ctrFile" accept="image/*" multiple hidden><button class="btn primary" data-act="ctrPrint">${ICON.print} طباعة</button>`)}
+  ${ev.length ? `<div class="bar hsr-evbar">${ev.map(e => { const f = fileOf('ctr|' + e.id); return f ? `<div class="hsr-evi"><img src="${f.data}" alt=""><input class="input" data-ccap="${esc(e.id)}" value="${esc(e.cap || '')}" placeholder="وصف الشاهد (اختياري)"><button class="btn sm danger" data-act="ctrDel" data-id="${esc(e.id)}">حذف</button></div>` : ''; }).join('')}</div>` : `<p class="hint no-print">الأرقام والآلية تُحسب تلقائيًا من سجل التواصل للفترة المحددة. أضف الشواهد (لقطات الرسائل أو الخطابات) بزر «📷 إضافة شاهد».</p>`}
+  <div class="sheet-wrap hsr-wrap">${ctrHTML()}</div>`;
+}
+async function ctrSave(patch){ state.cfg.ctr = Object.assign({}, state.cfg.ctr || {}, patch); return saveCfg(); }
+function ctrEditDlg(){
+  const V = ctrVals(), g = G(), f = (k, t, rows) => `<label class="f" ${rows ? 'style="grid-column:1/-1"' : ''}>${t}${rows ? `<textarea class="input" data-ck="${k}" rows="${rows}">${esc(V[k])}</textarea>` : `<input class="input" data-ck="${k}" value="${esc(V[k])}">`}</label>`;
+  openDlg(`<div class="reged-h"><b>✏️ بيانات تقرير التواصل</b><button class="modal-x" data-act="dlgclose" aria-label="إغلاق">×</button></div>
+    <div class="dlg-b"><p class="hint">الخانة التي تتركها فارغة تُملأ تلقائيًا من بيانات الفترة (التاريخ والعدد والآلية).</p>
+      <div class="fields">${f('title', 'اسم التقرير')}${f('exec', g.f ? 'اسم المنفذة' : 'اسم المنفذ')}${f('role', 'الصفة')}${f('date', 'تاريخ التنفيذ')}${f('cat', 'المستهدفون — فئة')}${f('num', 'المستهدفون — عدد')}${f('goal', 'الهدف من التقرير', 3)}${f('mech', 'آلية التنفيذ', 3)}</div></div>
+    <div class="reged-f"><button class="btn" data-act="ctrReset">تعبئة تلقائية</button><span class="grow"></span><button class="btn" data-act="dlgclose">إلغاء</button><button class="btn primary" data-act="ctrSaveT">حفظ</button></div>`);
+  const m = $('#dlgBg .modal'); if(m) m.classList.add('dlg-wide');
+}
+async function ctrAct(t){
+  const a = t.dataset.act;
+  if(a === 'ctrEdit'){ ctrEditDlg(); return true; }
+  if(a === 'ctrAdd'){ $('#ctrFile').click(); return true; }
+  if(a === 'ctrPrint'){
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0;width:718px'; box.innerHTML = ctrHTML(true); document.body.appendChild(box);
+    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    const h = box.firstElementChild.scrollHeight; box.remove();
+    printHTML(ctrHTML(true).replace('<article class="hsr ctr pm"', `<article class="hsr ctr pm" style="zoom:${Math.min(1, 1040 / h).toFixed(3)};margin:0 auto"`)); return true; }
+  if(a === 'ctrSaveT'){ const D = CTR_DEF(), p = {}; document.querySelectorAll('[data-ck]').forEach(el => { const v = el.value.trim(), k = el.dataset.ck; p[k] = v === String(D[k]).trim() ? '' : v; }); if(await ctrSave(p)){ closeDlg(); toast('تم الحفظ'); render(); } return true; }
+  if(a === 'ctrReset'){ const D = CTR_DEF(); document.querySelectorAll('[data-ck]').forEach(el => el.value = D[el.dataset.ck]); return true; }
+  if(a === 'ctrDel'){ if(!t.classList.contains('armed')){ t.classList.add('armed'); t.textContent = 'تأكيد'; return true; } const id = t.dataset.id; await saveFile('ctr|' + id, null); await ctrSave({ev: ((state.cfg.ctr || {}).ev || []).filter(e => e.id !== id)}); render(); return true; }
+  return false;
+}
+async function ctrAddFiles(files){
+  const ev = ((state.cfg.ctr || {}).ev || []).slice(); let n = 0;
+  for(const f of files){ if(!/^image\//.test(f.type)) continue; try{ const obj = await readFileData(f), id = 'c' + Date.now().toString(36) + n; if(await saveFile('ctr|' + id, obj)){ ev.push({id, cap: ''}); n++; } }catch(e){} }
+  if(n){ await ctrSave({ev}); toast(`أُضيف ${n} شاهد`); render(); } else toast('اختر صورًا', 'err');
+}
+
 const RCARDS = () => { const g = G(); return [
   ['كشوف الفترة', 'للجميع أو لفصل محدد', [
     ['stats', '', '📊', '#eef2ff', 'غياب ' + g.students, 'تقرير يومي وأسبوعي وشهري بأعداد الغياب ونسبه لكل فصل'],
@@ -3976,6 +4077,7 @@ const RCARDS = () => { const g = G(); return [
     ['lists', 'unexc', '🚫', '#fef2f2', 'كشف الغياب بدون عذر', `${g.students} الغائبين بدون عذر مع عدد الأيام وتواريخها`],
     ['lists', 'exc', '📎', '#f8fafc', 'كشف الغياب بعذر', 'أيام الغياب بعذر مع سبب كل عذر'],
     ['lists', 'student', '👤', '#f5f3ff', 'تقرير ' + g.student, `إحصائية ${g.student} محدد مع رسوم بيانية تفصيلية`],
+    ['ctr', '', '🗂️', '#eef2ff', 'تقرير تنفيذ: التواصل مع أولياء الأمور', 'نموذج تقرير رسمي بالشواهد، بتصميم تقرير الحصر'],
     ['lists', 'cont', '📞', '#ecfeff', 'التواصل مع أولياء الأمور', 'كل غياب مع وسيلة التواصل وعدد مراته ورد ولي الأمر والإجراء'],
     ['lists', 'acts', '⚖️', '#fefce8', 'من بلغوا الإجراءات', 'الإنذارات والتحويل والنسب مع حالة التنفيذ — فلتر لكل إجراء']]]]; };
 function reportsHome(){
@@ -3991,6 +4093,7 @@ function reportsView(){
   const tabs = `<div class="rback"><button class="btn" data-rgo="home">→ كل التقارير</button><b>${cur ? cur[2] + ' ' + cur[4] : ''}</b><span class="grow"></span><label class="chk"><input type="checkbox" id="bwT" ${bwOn() ? 'checked' : ''}> طباعة أبيض وأسود</label>${state.downloads ? `<button class="btn" data-act="xlsT">⬇ Excel</button>` : ''}</div>`;
   if(tab === 'lists') return `<div class="no-print">${tabs}</div>` + listsView();
   if(tab === 'hsr') return `<div class="no-print">${tabs}</div>` + hsrView();
+  if(tab === 'ctr') return `<div class="no-print">${tabs}</div>` + ctrView();
   if(tab === 'noor') return `<div class="no-print">${tabs}</div>` + noorView();
   if(tab === 'cmp') return `<div class="no-print">${tabs}</div>` + appCmpView();
   if(tab === 'register'){
@@ -4872,6 +4975,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if(t.dataset.act && /^hsr/.test(t.dataset.act) && await hsrAct(t)) return;
+  if(t.dataset.act && /^ctr/.test(t.dataset.act) && await ctrAct(t)) return;
   if(t.dataset.lkind){ state.lst.kind = t.dataset.lkind; render(); return; }
   if(t.dataset.rtab){ state.rpt.tab = t.dataset.rtab; if(t.dataset.rtab === 'register') state.rpt.type = 'daily'; render(); return; }
   const act = t.dataset.act;
@@ -5221,6 +5325,8 @@ document.addEventListener('change', async e => {
   }
   if(el.id === 'lstCls'){ state.lst.cid = el.value; state.lst.stu = ''; render(); return; }
   if(el.id === 'lstStu'){ state.lst.stu = el.value; render(); return; }
+  if(el.id === 'ctrFile'){ const fs = [...(el.files || [])]; el.value = ''; if(fs.length) ctrAddFiles(fs); return; }
+  if(el.dataset && el.dataset.ccap){ const id = el.dataset.ccap; ctrSave({ev: ((state.cfg.ctr || {}).ev || []).map(e => e.id === id ? Object.assign({}, e, {cap: el.value}) : e)}).then(() => render()); return; }
   if(el.id === 'hsrFile'){ const fs = [...(el.files || [])]; el.value = ''; if(fs.length) hsrAddFiles(fs); return; }
   if(el.dataset && el.dataset.hcap){ const id = el.dataset.hcap; hsrSave({ev: ((state.cfg.hsr || {}).ev || []).map(e => e.id === id ? Object.assign({}, e, {cap: el.value}) : e)}).then(() => render()); return; }
   if(el.id === 'lstCst'){ state.lst.cst = el.value; render(); return; }
