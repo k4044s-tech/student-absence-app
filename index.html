@@ -4031,7 +4031,7 @@ function ctrHTML(pm){
     <tr>${L('آلية التنفيذ')}<td colspan="4" class="ctr-txt">${esc(V.mech)}</td></tr>
     <tr class="ctr-evr">${L('الشواهد')}<td colspan="4"><div class="ctr-ev" style="grid-template-columns:repeat(${Math.min(4, Math.max(pm ? ev.length : 3, ev.length, 1))},1fr)">${ev.map(e => `<figure><img src="${fileOf('ctr|' + e.id).data}" alt="">${e.cap ? `<figcaption>${esc(e.cap)}</figcaption>` : ''}</figure>`).join('')}${pm ? '' : Array.from({length: Math.max(0, 3 - ev.length)}, () => `<button class="hsr-slot" data-act="ctrAdd">＋<small>إضافة شاهد</small></button>`).join('')}</div></td></tr>
   </table>
-  <footer class="hsr-ft ctr-ft"><div>${g.f ? 'معدّة' : 'معدّ'} التقرير<br><b>${esc(V.exec || cfg.preparer || '')}</b></div><div>${HSR_ORN}<span>${esc(g.affairs)}<br><b>${esc(cfg.deputy || '')}</b></span></div><div>${esc(principalT())}<br><b>${esc(cfg.principal || '')}</b></div></footer>
+  <footer class="hsr-ft ctr-ft"><div>${g.f ? 'معدّة' : 'معدّ'} التقرير<br><b>${esc(V.exec || cfg.preparer || '')}</b></div><div><span>${esc(g.affairs)}<br><b>${esc(cfg.deputy || '')}</b></span></div><div>${esc(principalT())}<br><b>${esc(cfg.principal || '')}</b></div></footer>
   ${HSR_WAVE_B}
 </article>`;
 }
